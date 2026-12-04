@@ -14,13 +14,18 @@ function AppTheme(props) {
   const theme = React.useMemo(() => {
     if (disableCustomTheme) return {};
     const base = createTheme({
-      // For more details about CSS variables configuration, see https://mui.com/material-ui/customization/css-theme-variables/configuration/
-      cssVariables: {
-        colorSchemeSelector: 'data-mui-color-scheme',
-        cssVarPrefix: 'template',
+      palette: {
+        mode: 'dark',
+        ...colorSchemes.dark.palette,
       },
-      colorSchemes, // Recently added in v6 for building light & dark mode app, see https://mui.com/material-ui/customization/palette/#color-schemes
-      typography,
+      typography: {
+        ...typography,
+        fontFamily: '"Nunito Sans Variable", sans-serif',
+        h1: { ...typography.h1, fontFamily: '"Nunito Sans Variable", sans-serif', fontWeight: 750 },
+        h2: { ...typography.h2, fontFamily: '"Nunito Sans Variable", sans-serif', fontWeight: 750 },
+        h3: { ...typography.h3, fontFamily: '"Nunito Sans Variable", sans-serif', fontWeight: 700 },
+        h4: { ...typography.h4, fontFamily: '"Nunito Sans Variable", sans-serif', fontWeight: 700 },
+      },
       shadows,
       shape,
       components: {
@@ -39,7 +44,7 @@ function AppTheme(props) {
     return <React.Fragment>{children}</React.Fragment>;
   }
   return (
-    <ThemeProvider theme={theme} disableTransitionOnChange>
+    <ThemeProvider theme={theme}>
       {children}
     </ThemeProvider>
   );

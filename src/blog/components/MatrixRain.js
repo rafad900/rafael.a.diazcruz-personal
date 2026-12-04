@@ -1,123 +1,68 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React from 'react';
 
-// --- Helper function for drawing a single frame ---
-// This function takes all necessary drawing parameters as arguments
-const drawMatrixFrame = (ctx, canvas, drops, charArray, fontSize) => {
-  // Clear canvas with translucent black for the trail effect
-  ctx.fillStyle = "rgba(0,0,0, 0.1)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+const CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-';
+const FONT_SIZE = 16;
 
-  // Set text style for the characters
-  ctx.fillStyle = "rgba(33, 117, 23, 0.8)"; // Pinkish/Red text
-  ctx.font = `${fontSize}px arial`;
-
-  // Loop through each "drop" (column)
-  for (let i = 0; i < drops.length; i++) {
-    // Pick a random character from the defined set
-    const text = charArray[Math.floor(Math.random() * charArray.length)];
-
-    // Draw the character at its current position
-    // x = column index * font size, y = drop's row * font size
-    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-    // Reset the drop to the top if it has crossed the screen
-    // with a 2.5% chance (Math.random() > 0.975) for scattering
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.998) {
-      drops[i] = 0; // Reset to top
-    }
-
-    // Move the drop down for the next frame
-    drops[i]++;
-  }
-};
-
-const MatrixRain = () => {
-  const canvasRef = useRef(null);
-  const animationFrameId = useRef(null);
-  const lastFrameTime = useRef(0);
-  const THROTTLE_INTERVAL = 50; // Throttle to roughly 20 FPS (1000ms / 20 = 50ms)
-
-
-  const [canvasDimensions, setCanvasDimensions] = useState({
-    width: window.innerWidth - 10,
-    height: window.innerHeight,
+export function drawMatrixFrame(context, width, height, drops, spacing) {
+  context.fillStyle = 'rgba(0, 8, 4, 0.13)';
+  context.fillRect(0, 0, width, height);
+  context.font = `${FONT_SIZE}px monospace`;
+  drops.forEach((drop, index) => {
+    const character = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+    context.fillStyle = '#77ff9d';
+    context.fillText(character, index * spacing, drop.y);
+    drop.y += FONT_SIZE;
+    if (drop.y > height + FONT_SIZE) drop.y = -Math.random() * height * 0.5;
   });
+}
 
-  const fontSize = 10;
-  const matrixChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
-  const charArray = matrixChars.split("");
+export default function MatrixRain({ playing = true, speed = 20, density = 1, resetKey = 0 }) {
+  const canvasRef = React.useRef(null);
+  const optionsRef = React.useRef({ playing, speed });
+  optionsRef.current = { playing, speed };
 
-  const dropsRef = useRef([]); // Ref to hold the mutable drops array
-
-  // Memoized function to initialize/reset drops
-  const initializeDrops = useCallback((canvasWidth) => {
-    const columns = Math.floor(canvasWidth / fontSize);
-    dropsRef.current = Array(columns).fill(0).map(() => 1); // Reset all drops to y=1
-  }, []);
-
-  // Effect for handling canvas setup and animation loop
-  useEffect(() => {
+  React.useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const context = canvas.getContext('2d');
+    if (!context) return undefined;
+    const container = canvas.parentElement;
+    const spacing = FONT_SIZE / density;
+    let width = 0;
+    let height = 0;
+    let drops = [];
+    let animation;
+    let lastFrame = 0;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const resize = () => {
+      width = container.clientWidth;
+      height = container.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.fillStyle = '#000804';
+      context.fillRect(0, 0, width, height);
+      drops = Array.from({ length: Math.ceil(width / spacing) }, () => ({ y: Math.random() * height }));
+      drawMatrixFrame(context, width, height, drops, spacing);
+    };
 
-    canvas.width = canvasDimensions.width ;
-    canvas.height = canvasDimensions.height;
-
-    initializeDrops(canvasDimensions.width);
-
-    // --- The main animation loop function (cleaner now) ---
-    const animate = () => {
-      // Always request the next frame to keep the loop alive
-      animationFrameId.current = requestAnimationFrame(animate);
-
-      const now = performance.now();
-      const elapsed = now - lastFrameTime.current;
-
-      // Only draw if enough time has passed based on throttle interval
-      if (elapsed > THROTTLE_INTERVAL) {
-        lastFrameTime.current = now; // Update last draw time
-
-        // Call the separate drawing helper function
-        drawMatrixFrame(ctx, canvas, dropsRef.current, charArray, fontSize );
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    resize();
+    const animate = (time) => {
+      if (optionsRef.current.playing && time - lastFrame >= 1000 / optionsRef.current.speed) {
+        drawMatrixFrame(context, width, height, drops, spacing);
+        lastFrame = time;
       }
+      animation = requestAnimationFrame(animate);
     };
-
-    // Start the animation loop
-    animationFrameId.current = requestAnimationFrame(animate);
-
-    // Cleanup function for when the component unmounts or dependencies change
+    animation = requestAnimationFrame(animate);
     return () => {
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
-      }
+      cancelAnimationFrame(animation);
+      observer.disconnect();
     };
-  }, [canvasDimensions, initializeDrops, charArray, fontSize]); // Added fontSize to dependencies
+  }, [density, resetKey]);
 
-  // Effect for handling window resize (remains the same)
-  useEffect(() => {
-    const handleResize = () => {
-      setCanvasDimensions({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-      initializeDrops(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [initializeDrops]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{ display: 'block' }}
-    ></canvas>
-  );
-};
-
-export default MatrixRain;
+  return <canvas ref={canvasRef} aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }} />;
+}

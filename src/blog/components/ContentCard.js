@@ -95,7 +95,7 @@ export default function ContentCard({ cardData, focusedCardIndex, handleFocus, h
   const navigate = useNavigate(); // Use useNavigate hook
 
   return (
-    <Grid item xs={12} md={6}>
+    <Grid size={{ xs: 12, md: 6 }}>
       <StyledCard
         variant="outlined"
         onFocus={() => handleFocus(0)}

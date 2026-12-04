@@ -1,12 +1,9 @@
 import React from 'react';
-import { Typography, Box, Grid, Paper, Divider, List, ListItem, ListItemText } from '@mui/material';
+import { Typography, Box, Paper, List, ListItem } from '@mui/material';
 import WorkIcon from '@mui/icons-material/Work';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   paperStyles,
-  rightGridStyles,
-  descriptionBoxStyles,
-  listItemStyles,
   timelineIconStyles,
   achievementIconStyles,
 } from './ExperienceStyles';
@@ -16,52 +13,38 @@ const ExperienceEntry = ({ company, years, title, description, achievements }) =
     elevation={3}
     sx={{
       ...paperStyles,
-      position: 'relative',
-      borderLeft: { xs: '4px solid', sm: '6px solid' },
+      border: '1px solid',
+      borderLeft: '4px solid',
       borderColor: 'primary.main',
-      transition: 'transform 180ms ease, box-shadow 180ms ease',
-      '&:hover': { transform: 'translateY(-6px)', boxShadow: 6 },
+      boxShadow: 'none',
     }}
   >
-    <Grid container spacing={2} alignItems="center">
-      <Grid item xs={12} sm={6}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) minmax(0, 1.4fr)' }, gap: { xs: 3, md: 5 } }}>
+      <Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
           <Box sx={timelineIconStyles} aria-hidden>
             <WorkIcon fontSize="small" />
           </Box>
           <Box>
-            <Typography variant="h6" sx={{ fontWeight: 'bold' }}>{company}</Typography>
-            <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>({years} YOE)</Typography>
+            <Typography component="h3" variant="h5">{company}</Typography>
+            <Typography variant="body2" color="text.secondary">{years} {years === '1' ? 'year' : 'years'}</Typography>
           </Box>
         </Box>
-      </Grid>
-      <Grid item xs={12} sm={6} sx={rightGridStyles}>
-        <Typography variant="h6" sx={{ color: 'primary.main', fontWeight: 'bold' }}>{title}</Typography>
-      </Grid>
-    </Grid>
-
-    <Divider sx={{ my: 2 }} />
-
-    <Box sx={descriptionBoxStyles}>
-      <Typography variant="body1" sx={{ fontStyle: 'italic', mb: 1 }}>{description}</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>{title}</Typography>
+        <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7 }}>{description}</Typography>
+      </Box>
+      <Box sx={{ borderTop: { xs: '1px solid', md: 0 }, borderLeft: { md: '1px solid' }, borderColor: 'divider', pt: { xs: 3, md: 0 }, pl: { md: 4 } }}>
+        <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700 }}>Key achievements</Typography>
+        <List disablePadding sx={{ mt: 1 }}>
+          {achievements.map((item) => (
+            <ListItem key={item} disableGutters sx={{ alignItems: 'flex-start', gap: 1.5, py: 0.75 }}>
+              <CheckCircleIcon aria-hidden="true" sx={{ ...achievementIconStyles, flexShrink: 0, mt: 0.4 }} />
+              <Typography variant="body1" sx={{ lineHeight: 1.65 }}>{item}</Typography>
+            </ListItem>
+          ))}
+        </List>
+      </Box>
     </Box>
-
-    <Typography variant="subtitle1" sx={{ fontWeight: 'bold', mb: 1 }}>Key Achievements</Typography>
-
-    <List disablePadding>
-      {achievements.map((item, index) => (
-        <ListItem sx={listItemStyles} key={index}>
-          <ListItemText
-            primary={
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <CheckCircleIcon sx={achievementIconStyles} />
-                <Typography variant="body1">{item}</Typography>
-              </Box>
-            }
-          />
-        </ListItem>
-      ))}
-    </List>
   </Paper>
 );
 

@@ -13,3 +13,19 @@
 <!-- #host-reference -->
 
 View the demo at https://mui.com/material-ui/getting-started/templates/blog/.
+
+## Content blocks
+
+Posts use the `content_blocks` array shown in `blogcontent/Template.json`. In
+addition to `heading`, `paragraph`, `image`, `code`, `list`, and `latex`, these
+blocks are available:
+
+- `quote`: `text` and optional `attribution`.
+- `callout`: `text`, optional `title`, and optional `severity` (`info`,
+	`success`, `warning`, or `error`; defaults to `info`).
+- `table`: `columns` as an array of headings, `rows` as arrays of cells, and an
+	optional `caption`. The table scrolls horizontally on narrow screens.
+- `collapsible`: `title` and plain-text `text` for an expandable section.
+
+Each block should have a unique `id`. Quote, callout, table, collapsible, and list
+text are included in semantic article search.

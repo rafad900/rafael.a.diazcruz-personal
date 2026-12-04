@@ -12,6 +12,17 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>RADC Blog</title>
+    <script>
+      (function () {
+        var redirect = new URLSearchParams(window.location.search).get('__route');
+        if (!redirect) return;
+        var target = new URL(redirect, window.location.origin);
+        var base = '/rafael.a.diazcruz-personal/';
+        if (target.origin === window.location.origin && target.pathname.indexOf(base) === 0) {
+          window.history.replaceState(null, '', target.pathname + target.search + target.hash);
+        }
+      }());
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

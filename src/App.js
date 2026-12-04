@@ -1,18 +1,9 @@
-import './App.css';
 import Blog from './blog/Blog';
-// import MatrixRain from './blog/components/MatrixRain';
-
 
 function App() {
-
   return (
-    <div className="App">
-      {/* <div className="matrix-background-container">
-        <MatrixRain />
-      </div> */}
-      <div className="main-content">
-        <Blog />
-      </div>
+    <div className="min-h-screen bg-paper text-ink selection:bg-accent selection:text-paper">
+      <Blog />
     </div>
   );
 }

@@ -22,7 +22,7 @@
       "id": "network-image",
       "type": "image",
       "data": {
-        "src": "https://example-image-url.com/image.jpg",
+        "src": "https://example-image-url.com/image.jpg"
       }
     },
     {
@@ -100,6 +100,26 @@
         "displayMode": true,
         "caption": "The Fundamental Theorem of Calculus (optional caption for display mode)."
       }
+    },
+    {
+      "id": "block-quote-example",
+      "type": "quote",
+      "data": { "text": "A quotation or highlighted thought.", "attribution": "Author name" }
+    },
+    {
+      "id": "block-callout-example",
+      "type": "callout",
+      "data": { "severity": "info", "title": "Note", "text": "A useful clarification." }
+    },
+    {
+      "id": "block-table-example",
+      "type": "table",
+      "data": { "caption": "Example results", "columns": ["Method", "Time"], "rows": [["CPU", "3 ms"], ["GPU", "1 ms"]] }
+    },
+    {
+      "id": "block-collapsible-example",
+      "type": "collapsible",
+      "data": { "title": "Additional details", "text": "Extra information that readers can expand." }
     },
     {
       "id": "block-final-thoughts",
