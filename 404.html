@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found</title>
+    <script>
+      (function () {
+        var base = '/rafael.a.diazcruz-personal';
+        var path = window.location.pathname;
+        var route = path.slice(base.length).replace(/\/$/, '');
+        var routes = ['/articles', '/molecular', '/qmc', '/debate', '/matrix', '/aboutme'];
+        if (path.indexOf(base + '/') === 0 && routes.indexOf(route) !== -1) {
+          var target = path + window.location.search + window.location.hash;
+          window.location.replace(base + '/?__route=' + encodeURIComponent(target));
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p><a href="/rafael.a.diazcruz-personal/">Return home</a></p>
+  </body>
+</html>
