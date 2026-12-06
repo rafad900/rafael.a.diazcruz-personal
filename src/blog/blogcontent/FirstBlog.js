@@ -3,11 +3,11 @@ const blog_post_1 = {
   "title": "How Did I Build This Website? (Spoiler: No Database Bills!)",
   "slug": "how-i-built-this-website",
   "authors": [
-    { "name": "Rafael A. Diaz Cruz", "avatar": "https://example.com/avatar1.jpg" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=1",
   "tag": "Web Development",
-  "description": "An in-depth look at how this website was built with a focus on cost-efficiency, utilizing local JSON for content, Material-UI for styling, and GitHub for hosting.",
+  "description": "An in-depth look at how this website balances cost efficiency, local content, React, Tailwind CSS, browser-based AI, and GitHub Pages hosting.",
   "published_date": "2025-06-22T13:46:00Z",
   "content_blocks": [
     { "id": "block-a1", "type": "heading", "data": { "level": 3, "text": "Motivation? Simple...... Money!" } },
@@ -23,7 +23,7 @@ const blog_post_1 = {
       "id": "block-a5",
       "type": "paragraph",
       "data": {
-        "text": "Instead of relying on external databases like MongoDB or PostgreSQL, I opted to store all my blog post data directly within my React project. This means each blog post is essentially a JavaScript file exporting a JSON object, just like the format you're seeing now. This approach eliminates database hosting costs and simplifies data fetching considerably, as the data is bundled with the application itself. It's a 'database' that lives entirely on GitHub!"
+        "text": "Instead of relying on external databases like MongoDB or PostgreSQL, I store each article as JavaScript data inside the React project. The format resembles JSON, but JavaScript also lets me keep readable blocks and small authoring conveniences. This eliminates database hosting costs and simplifies fetching because the content is bundled with the application. The article data lives entirely in the repository."
       }
     },
     {
@@ -31,7 +31,7 @@ const blog_post_1 = {
       "type": "code",
       "data": {
         "language": "json",
-        "code": "{\n  \"id\": \"my-post-id\",\n  \"title\": \"My Post Title\",\n  \"authors\": [ { \"name\": \"Your Name\" } ],\n  \"content_blocks\": [\n    { \"type\": \"paragraph\", \"data\": { \"text\": \"This is my content.\" } },\n    { \"type\": \"code\", \"data\": { \"language\": \"js\", \"code\": \"console.log('Hello');\" } }\n  ]\n}"
+        "code": "{\n  \"id\": \"my-post-id\",\n  \"title\": \"My Post Title\",\n  \"authors\": [ { \"name\": \"Rafael A. Diaz Cruz\" } ],\n  \"content_blocks\": [\n    { \"type\": \"paragraph\", \"data\": { \"text\": \"This is my content.\" } },\n    { \"type\": \"code\", \"data\": { \"language\": \"js\", \"code\": \"console.log('Hello');\" } }\n  ]\n}"
       }
     },
     {
@@ -41,12 +41,12 @@ const blog_post_1 = {
         "text": "This block-based JSON structure offers immense flexibility. Each content piece, from headings to paragraphs, images, and even mathematical formulas (yes, I added LaTeX support!), is a distinct object. This modularity not only makes content management organized but also allows for a highly customized rendering experience on the front end. Speaking of code, you might notice the `code` blocks on this site feel particularly familiar..."
       }
     },
-    { "id": "block-a7", "type": "heading", "data": { "level": 4, "text": "Medium-like Code Blocks & Elegant Styling with MUI" } },
+    { "id": "block-a7", "type": "heading", "data": { "level": 4, "text": "Readable Code Blocks and a Tailwind Design System" } },
     {
       "id": "block-a8",
       "type": "paragraph",
       "data": {
-        "text": "One of my design inspirations for code presentation was Medium. Their clean, readable code blocks are a benchmark, and I aimed to replicate that aesthetic. Leveraging a combination of React components and a syntax highlighter library, I achieved a similar look and feel, ensuring that code snippets are both functional and visually appealing. For the overall design, I turned to Material-UI (MUI). Its rich component library and robust styling system allowed me to quickly build a responsive and modern user interface, giving the site its polished, professional appearance without starting from scratch."
+        "text": "One of my design inspirations for code presentation was Medium. Its clean, readable code blocks set a useful benchmark. The site combines React components with Tailwind CSS utilities, which keeps the layout responsive and the visual system consistent while giving interactive experiments room to use more specialized rendering libraries when needed."
       }
     },
     { "id": "block-a9", "type": "heading", "data": { "level": 4, "text": "Hosted for Free on GitHub" } },

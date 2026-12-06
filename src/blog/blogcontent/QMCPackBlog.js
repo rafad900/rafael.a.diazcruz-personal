@@ -3,7 +3,7 @@ const qmcpack_blog = {
   "title": "Exploring QMCPACK: A Powerful Tool for Quantum Monte Carlo Simulations",
   "slug": "exploring-qmcpack-powerful-simulation",
   "authors": [
-    { "name": "Rafael A. Diaz Cruz", "avatar": "https://example.com/avatar1.jpg" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=4",
   "tag": "Computational Materials Science",
@@ -19,7 +19,7 @@ const qmcpack_blog = {
       "id": "block-qmcpack-intro-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "I began working with QMCPack as part of my Master's degree project where I had to use the benchmarking tools to analyze performnace of the Gem5 simulator. Up to that point I had not used MPI, OMP, CUDA or ROCm for anything significant and it was definitely a great surprise to me when I began reading through the code. I'm by no means a physicist and so it meant that not only did I have to understand the code, but the physics behind it.",
+        "text": "I began working with QMCPACK as part of my master's degree project, using its tests to analyze the performance of the gem5 simulator. Before that project, I had not used MPI, OpenMP, CUDA, or ROCm in a substantial codebase. Reading QMCPACK was an introduction not only to a complex parallel application but also to the physics behind the calculations.",
       }
     },
     {
@@ -144,7 +144,7 @@ const qmcpack_blog = {
       "id": "block-code-paragraph-2",
       "type": "paragraph",
       "data": {
-        "text": "The documentation says that CUDA, ROCm, MPI and OMP are all being used as part of parallelization process. I will assume if you're reading this that you know each of those frameworks. However, what I didn't know was that they could be used together to achive even faster parallelization."
+        "text": "QMCPACK combines distributed-memory parallelism with shared-memory and accelerator backends. MPI can coordinate work across nodes, OpenMP can use CPU cores within a node, and a build can use CUDA or HIP/ROCm for accelerator offload. CUDA and ROCm are alternative GPU backends rather than something one normally enables simultaneously in the same build. Seeing these layers work together clarified how performance comes from matching each part of a calculation to the right execution model."
       }
     },
     {
@@ -158,7 +158,7 @@ const qmcpack_blog = {
       "id": "block-code-paragraph-4",
       "type": "paragraph",
       "data": {
-        "text": "It also depends heavily on the system that you're going to compile and run it one. C++ code must be recompiled for the architecture of each system as well as the GPU vendor you are using. Including if you're going to run it in a supercomputer cluster or a laptop. There are soooo many parameters to optimize for, its non-sense in way! Here is a small snippet of the entry point. Just the \"main\" cpp file is around ~750 lines!"
+        "text": "The implementation also depends heavily on the target system. C++ code must be built for the host architecture, available interconnect, compiler, and selected GPU backend, whether the target is a supercomputer or a laptop. That creates a large configuration space to optimize. The entry point below is only a small sample; the main C++ file contains roughly 750 lines."
       }
     },
     {
@@ -178,7 +178,7 @@ const qmcpack_blog = {
       "id": "block-myeffort-paragraph-1",
       "type": "paragraph",
       "data": {
-        "text": "I didn't work directly on the QMCPack code for the masters project although I did do it on my free time. Rather for the Master's I ran the QMCPack simulator with the Gem5 simulator. Yes, a simulator within a simulator. My professor, Dr. Lowe-Power wanted me to benchmark the performance of QMCPack on Gem5 using QMCPack tests. The purpose was to have a baseline on Gem5 hardware that we could later compare to experimental or prototype hardware such as new memory architecures promising to remove bottlenecks in multicore systems."
+        "text": "My master's project did not require direct changes to the QMCPACK source, although I explored the code independently in my free time. The project ran QMCPACK workloads inside the gem5 computer-architecture simulator: a simulator within a simulator. My advisor, Dr. Lowe-Power, asked me to benchmark QMCPACK tests on modeled gem5 hardware so that the results could become a baseline for comparisons with prototype memory architectures designed to reduce multicore bottlenecks."
       }
     },
     {

@@ -3,7 +3,7 @@ const algo_trading = {
   "title": "Navigating the Computational Maze of Algorithmic Trading",
   "slug": "algorithmic-trading-compute-optimization",
   "authors": [
-    { "name": "Your Name", "avatar": "https://placehold.co/100x100/aabbcc/ffffff?text=YN" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=2",
   "tag": "Algorithmic Trading, Data Science, High Performance Computing",
@@ -22,7 +22,7 @@ const algo_trading = {
       "id": "intro-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "I first got into algorithmic trading in the year 2020 as we were all forced to seclude in our homes for extended periods of time. I had just graduated from my Bachelors and obtained my first job but it wasn't going to start for another couple of months. With the WallStreetBets craze going on, I decided to give it a try!"
+        "text": "I first became interested in algorithmic trading in 2020, when many of us were spending extended periods at home. I had just completed my bachelor's degree and accepted my first job, but the role would not begin for another couple of months. With the WallStreetBets movement gaining attention, I decided to experiment with the idea myself."
       }
     },
     {
@@ -37,7 +37,16 @@ const algo_trading = {
       "id": "strategies-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "Unfortunately, my efforts were short lived as I  was forced to move states and travel quite a bit for my employer and so I wasn't able to make much progress on this front until I began my Master's at UC Davis. There I began to take on it again while having a full time job and having course work. Probably not the best of times to get into this field but I was determined to make it work."
+        "text": "Unfortunately, that effort was short-lived because I moved to another state and traveled frequently for work. I did not make much progress until I began my master's program at UC Davis, where I returned to the project while balancing coursework and a full-time job. It was not the simplest time to enter the field, but I was determined to keep learning."
+      }
+    },
+    {
+      "id": "trading-risk-callout",
+      "type": "callout",
+      "data": {
+        "severity": "warning",
+        "title": "Educational discussion, not financial advice",
+        "text": "Backtests are imperfect: they can suffer from look-ahead bias, survivorship bias, transaction costs, slippage, and overfitting. Nothing in this article is a recommendation to buy or sell a security."
       }
     },
     {
@@ -60,14 +69,14 @@ const algo_trading = {
       "id": "compute-challenge-paragraph-5",
       "type": "paragraph",
       "data": {
-        "text": "Above is a sample code that calculates the necessary values for a strategy based on moving averages. The basic idea is to buy or sell when the two lines cross each other. One line moves faster than the other which crosses the slower line. This generates the \"signals\" that drive the trading strategy."
+        "text": "The sample code above calculates the values needed for a moving-average strategy. A simple version generates a signal when a fast average crosses a slower average. That crossover supplies the decision rule, but a robust system must also account for costs, position sizing, risk limits, and out-of-sample testing."
       }
     },
     {
       "id": "compute-challenge-paragraph-4",
       "type": "paragraph",
       "data": {
-        "text": "There is a problem that I faced early on. That is the need for computing power to find the best combination of parameters that will generate the most profits. Sounds easy enough, but the thing is that there are several combinations that you can test on just a single strategy. Millions or billions depending on the stategy and the level of control."
+        "text": "One early problem was the computing required to search for useful parameter combinations. Testing every possible combination quickly becomes impractical: a single strategy can produce millions or billions of configurations depending on its controls and parameter ranges."
       }
     },
     {
@@ -107,11 +116,11 @@ const algo_trading = {
       "id": "future-strategies-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "There is still a lot of things I have not looked into that could really boost my efforst. The first thing from my perspective is obtaining more compute power to test all the combinations possible. From there, I still need to build the software infrastructure that will allow me to execute trades on an exchange of my choosing."
+        "text": "There are still many ideas I want to explore. More computing capacity would help test larger parameter spaces, but better search methods and more rigorous validation matter just as much. I also need to build the software infrastructure required to connect to an exchange and manage orders safely."
       }
     },
     {
-      "id": "unique-image-id",
+      "id": "sma-lines-image",
       "type": "image",
       "data": {
         "src": "https://rafad900.github.io/rafael.a.diazcruz-personal/SMALines.png",
@@ -120,7 +129,7 @@ const algo_trading = {
       }
     },
     {
-      "id": "unique-image-id",
+      "id": "sma-pnl-image",
       "type": "image",
       "data": {
         "src": "https://rafad900.github.io/rafael.a.diazcruz-personal/SMACrossOverPNL.png",

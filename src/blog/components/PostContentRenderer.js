@@ -16,7 +16,7 @@ function PostContentRenderer({ blocks }) {
         if (BlockComponent) {
           // It's crucial to use a unique `key` for list items in React
           // `block.id` is ideal if guaranteed unique, otherwise `index` is a fallback
-          return <BlockComponent key={block.id || `block-${index}`} data={block.data} />;
+          return <BlockComponent key={block.id || `block-${index}`} data={block.data} blockId={block.id} />;
         } else {
           // Handle unknown block types gracefully
           console.warn(`Unknown block type: ${block.type}`);

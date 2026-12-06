@@ -11,7 +11,8 @@ import Card from '@mui/material/Card';
 import CardMedia from '@mui/material/CardMedia';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 
-function Author({ authors }) {
+function Author({ authors, publishedDate }) {
+  const date = new Date(publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   return (
     <Box
       sx={{
@@ -40,7 +41,7 @@ function Author({ authors }) {
           {authors.map((author) => author.name).join(', ')}
         </Typography>
       </Box>
-      <Typography variant="caption">July 14, 2021</Typography>
+      <Typography variant="caption" color="text.secondary">{date}</Typography>
     </Box>
   );
 }
@@ -52,6 +53,7 @@ Author.propTypes = {
       name: PropTypes.string.isRequired,
     }),
   ).isRequired,
+  publishedDate: PropTypes.string.isRequired,
 };
 
 
@@ -62,9 +64,12 @@ const StyledCard = styled(Card)(({ theme }) => ({
   height: '100%',
   backgroundColor: 'transparent',
   '&:hover': {
-    backgroundColor: 'transparent',
+    backgroundColor: 'rgba(104, 214, 189, 0.05)',
+    borderColor: theme.palette.primary.main,
     cursor: 'pointer',
+    transform: 'translateY(-2px)',
   },
+  transition: 'transform 180ms ease, border-color 180ms ease, background-color 180ms ease',
   '&:focus-visible': {
     outline: '3px solid',
     outlineColor: 'hsla(210, 98%, 48%, 0.5)',
@@ -108,7 +113,7 @@ export default function ContentCard({ cardData, focusedCardIndex, handleFocus, h
       >
         <CardMedia
           component="img"
-          alt="green iguana"
+          alt={cardData.title}
           image={cardData.img}
           sx={{
             aspectRatio: '16 / 9',
@@ -127,7 +132,7 @@ export default function ContentCard({ cardData, focusedCardIndex, handleFocus, h
             {cardData.description}
           </StyledTypography>
           </StyledCardContent>
-        <Author authors={cardData.authors} />
+        <Author authors={cardData.authors} publishedDate={cardData.published_date} />
         </StyledCard>
     </Grid>
   )

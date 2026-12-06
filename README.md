@@ -2,6 +2,28 @@
 
 ### Check it out by visiting: https://rafad900.github.io/rafael.a.diazcruz-personal/
 
+### Google AdSense
+
+Set `REACT_APP_ADSENSE_CLIENT` to the approved publisher ID (format `ca-pub-123...`) before building or deploying. The app then loads Google's AdSense Auto Ads script. No script is loaded when the variable is absent. AdSense approval, consent requirements, and ad placement settings are managed in the Google AdSense dashboard.
+
+### Web3 Lab
+
+The `/web3` route is an optional browser-based testnet lab. It includes a read-only
+Ethereum/Base Sepolia explorer, content-hash provenance, gasless wallet-signed votes,
+a deployable counter contract, and a 12-second live block/gas feed. The explorer and
+feed use public JSON-RPC endpoints; `REACT_APP_SEPOLIA_RPC_URL` and
+`REACT_APP_BASE_SEPOLIA_RPC_URL` can override those defaults. Transaction actions use
+visitor-controlled injected wallets and Sepolia test ETH. The site never stores a
+private key. Signed votes are verified but stored only in that browser's local storage,
+so the demo tally is not a globally shared governance result.
+
+### Code quality
+
+`npm run lint` checks the source with ESLint, React rules, SonarJS, and security-pattern
+analysis. `npm run analyze` treats the current warning baseline as strict and reports
+any remaining advisory findings. `npm run format:check` verifies formatting with
+Prettier, while `npm run format` formats source files.
+
 ### Article search
 
 The Articles page ranks articles by semantic similarity using Transformers.js and the

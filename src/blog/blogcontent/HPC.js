@@ -3,7 +3,7 @@ const HPC = {
   "title": "High Performance Computing",
   "slug": "hpc-journey-quantitative-trading-qmcpack",
   "authors": [
-    { "name": "Rafael A. Diaz Cruz", "avatar": "https://example.com/your-avatar.jpg" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=4",
   "tag": "High Performance Computing",
@@ -14,7 +14,7 @@ const HPC = {
       "id": "intro",
       "type": "paragraph",
       "data": {
-        "text": "I remember during my bachelors, there was not much time dedicated to concepts outside the basics of computer science. It didn't take me long to understand the basics and begin creating my own programs with the purpose of automating my daily tasks. Most of them were simple with computing needs within the reach of modern CPUs. However, this didn't stop me from wondering what else could be done outside simple tasks."
+        "text": "During my bachelor's degree, there was little time dedicated to concepts beyond the core computer science curriculum. I soon began writing programs to automate everyday tasks. Most required only the resources of a modern CPU, but that did not stop me from wondering what else could be done beyond straightforward sequential workloads."
       }
     },
     {
@@ -29,21 +29,23 @@ const HPC = {
       "id": "cuda-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "Before the GPU, there were other computing units that helped with image processing and matrix operations. For example, CPU typically have dedicated arithmetic units that perform special operations such as polynomial inference among others. But due to the sequential design of CPUs, this meant that parallelization would not be possible except for a multicore design which only became popular in the mid 2000s."
+        "text": "Before GPUs became the default accelerator for many data-parallel workloads, CPUs already provided specialized vector and arithmetic instructions for image processing and matrix operations. Modern CPUs execute multiple instructions and SIMD lanes efficiently, but the growing number of independent GPU cores made much wider parallel execution practical."
       }
     },
     {
       id: "cpu-image",
       type: "image",
       data: {
-        src: "https://www.networkworld.com/wp-content/uploads/2025/05/971425-0-37504300-1748410869-rkl-cpu-back-100880969-orig-100921702-orig.jpg?quality=50&strip=all"
+        src: "https://www.networkworld.com/wp-content/uploads/2025/05/971425-0-37504300-1748410869-rkl-cpu-back-100880969-orig-100921702-orig.jpg?quality=50&strip=all",
+        alt: "Close-up of a central processing unit package",
+        caption: "A modern CPU combines strong serial performance with vector instructions and multiple cores."
       }
     },
     {
-      "id": "cuda-paragraph",
+      "id": "cuda-background-paragraph",
       "type": "paragraph",
       "data": {
-        "text": "Luckily Nvidia, in the pursuit of a better image and video processor, created the GPU. Thereby fueling both the bitcoin craze and Aritificial Intelligence. It did this by providing a level of computing power not achievable by CPUs. GPUs can work both sequentially and in parallel. Of course, sequentially would be a waste, but parallelization, if done properly, can reduce the computing time drastically. An example of parallelization in code is below."
+        "text": "NVIDIA did not create the first graphics processor, but CUDA helped make GPUs broadly useful for general-purpose computing rather than graphics alone. Their many-core design is especially effective for workloads that apply similar operations to large amounts of data, including matrix calculations used in artificial intelligence and cryptographic workloads. Efficient parallelization can reduce runtime dramatically; the simplified kernel below demonstrates that model."
       }
     },
     {
@@ -158,7 +160,9 @@ const HPC = {
       id: "network-image",
       type: "image",
       data: {
-        src: "https://www.purestorage.com/content/dam/purestorage/knowledge/what-is-high-performance-computing.jpg.imgo.jpg"
+        src: "https://www.purestorage.com/content/dam/purestorage/knowledge/what-is-high-performance-computing.jpg.imgo.jpg",
+        alt: "Server racks and high-performance computing infrastructure",
+        caption: "Distributed systems depend on compute nodes, storage, and a fast interconnect working together."
       }
     },
     {

@@ -1,12 +1,17 @@
 import React from 'react';
 import { Typography } from '@mui/material';
 
-function HeadingBlock({ data }) {
+function HeadingBlock({ data, blockId }) {
   const { level, text } = data;
-  const Component = `h${level}`; // Dynamically render h1, h2, h3 etc.
+  const Component = `h${level}`;
 
   return (
-    <Typography variant={Component} component={Component} sx={{ mt: level === 2 ? 4 : 2, mb: 1, fontWeight: 'bold' }}>
+    <Typography
+      id={blockId ? `article-${blockId}` : undefined}
+      variant={Component}
+      component={Component}
+      sx={{ scrollMarginTop: 120, mt: level === 2 ? 5 : 3, mb: 1.5, fontWeight: 750 }}
+    >
       {text}
     </Typography>
   );

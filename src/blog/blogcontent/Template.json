@@ -3,7 +3,7 @@
   "title": "Your Blog Post Title Here",
   "slug": "your-blog-post-slug-here",
   "authors": [
-    { "name": "Your Name", "avatar": "https://example.com/your-avatar.jpg" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=2",
   "tag": "Category or Tag for your post (e.g., Web Development, AI, Data Science)",

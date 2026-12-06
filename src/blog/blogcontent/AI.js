@@ -3,7 +3,7 @@ const AI = {
   "title": "Exploring the Landscape of Artificial Intelligence and Its Applications",
   "slug": "artificial-intelligence-applications-math",
   "authors": [
-    { "name": "Your Name", "avatar": "https://example.com/your-avatar.jpg" }
+    { "name": "Rafael A. Diaz Cruz", "avatar": "/rafael.a.diazcruz-personal/ProfilePic.png" }
   ],
   "img": "https://picsum.photos/800/450?random=5",
   "tag": "Artificial Intelligence",
@@ -68,18 +68,18 @@ const AI = {
       id: "latex-example-2",
       type: "latex",
       data: {
-        formula: "f(x_{1}, x_{2}, ..., x_{n}) =  w_{1}*x_{1} + w_{2}*x_{2} + ... + w_{n}*x_{n} = y_{out}",
+        formula: "f(x_{1}, x_{2}, \\ldots, x_{n}) = w_{1}x_{1} + w_{2}x_{2} + \\cdots + w_{n}x_{n} = y_{out}",
         displayMode: true,
-        caption: "Many input with single output"
+        caption: "Many inputs with a single output"
       }
     },
     {
-      id: "latex-example-2",
+      id: "latex-example-3",
       type: "latex",
       data: {
-        formula: "f(X) =  \\sum_{i=1}^{n} w_{i}*x_{i} = y_{out}",
+        formula: "f(X) = \\sum_{i=1}^{n} w_{i}x_{i} = y_{out}",
         displayMode: true,
-        caption: "Many input with single output"
+        caption: "The weighted sum in compact notation"
       }
     },
     {
@@ -125,19 +125,34 @@ const AI = {
       }
     },
     {
-      "id": "neural-networks-math",
+      "id": "network-composition",
       "type": "heading",
       "data": {
         "level": 3,
-        "text": "Making a chain of neural networks"
+        "text": "Composing Layers into a Neural Network"
       }
     },
     {
       id: "chain-paragraph",
       type: "paragraph",
       data: {
-        text: "Nothing comes about when these functions are used individually. Their true power comes their combined use.",
+        text: "A weight or activation function is useful, but its full power appears when these operations are composed across many layers. Each layer transforms a representation, allowing the model to learn increasingly complex patterns.",
       },
+    },
+    {
+      id: "transformers-heading",
+      type: "heading",
+      data: {
+        level: 3,
+        text: "Why Transformers Changed the Picture"
+      }
+    },
+    {
+      id: "transformers-paragraph",
+      type: "paragraph",
+      data: {
+        text: "Transformers replaced step-by-step recurrence with attention. Attention lets each token compare itself with other tokens in the same sequence, assigning larger weights to the relationships that are most useful for the current task. Feed-forward layers then transform those attended representations, making it possible to train large models efficiently across modern parallel hardware.",
+      }
     },
   ]
 }
