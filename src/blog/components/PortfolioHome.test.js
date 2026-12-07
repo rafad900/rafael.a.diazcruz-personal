@@ -21,11 +21,9 @@ test('leads with recruiter identity, proof, and direct contact', () => {
   render(<PortfolioHome />);
 
   expect(screen.getByRole('heading', { name: 'Rafael A. Diaz Cruz' })).toBeTruthy();
-  expect(screen.getByText('Software Engineer at American Express')).toBeTruthy();
+  expect(screen.getByText('Full Stack Software Engineer at American Express')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Fixed a gadgetfs use-after-free' })).toBeTruthy();
-  expect(screen.getByRole('link', { name: 'Email Rafael' }).getAttribute('href')).toBe(
-    'mailto:rafad900@gmail.com',
-  );
+  expect(screen.getByRole('link', { name: 'Email Rafael' }).getAttribute('href')).toBe('/contact');
   expect(screen.getByRole('link', { name: 'View selected work' }).getAttribute('href')).toBe(
     '#selected-work',
   );

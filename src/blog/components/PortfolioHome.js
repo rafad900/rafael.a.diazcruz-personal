@@ -5,11 +5,13 @@ import {
   Braces,
   BriefcaseBusiness,
   Code2,
-  GraduationCap,
+  DollarSign,
   Mail,
   MonitorCog,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { GITHUB_URL, LINKEDIN_URL } from '../profile';
 
 const highlights = [
   {
@@ -42,6 +44,16 @@ const highlights = [
     proof: 'Three.js · procedural systems · physics',
     icon: Boxes,
   },
+  {
+    number: '04',
+    category: 'Markets · Interactive systems',
+    title: 'Market Microstructure Lab',
+    description:
+      'Synthetic agents, order matching, live price formation, and call/put expiry scenarios in a browser-only trading terminal.',
+    path: '/market',
+    proof: 'Matching engine · charting · options payoffs',
+    icon: SlidersHorizontal,
+  },
 ];
 
 export default function PortfolioHome() {
@@ -50,39 +62,39 @@ export default function PortfolioHome() {
       <header className="grid min-h-[68vh] content-center gap-10 border-b border-line pb-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
         <div>
           <p className="text-xs font-bold uppercase text-teal">
-            Software engineer · systems-minded product builder
+            Senior Software Engineer · Distributed systems &amp; applied AI
           </p>
           <h1 className="mt-5 max-w-4xl text-5xl font-bold leading-[0.98] text-ink sm:text-6xl lg:text-7xl">
             Rafael A. Diaz Cruz
           </h1>
           <p className="mt-7 max-w-3xl text-xl leading-8 text-muted sm:text-2xl">
-            I build reliable software across cloud platforms, interactive systems, scientific computing, and
-            the browser.
+            I build LLM-powered agents, distributed systems, and cloud-native services, with 7+ years at
+            American Express and General Motors.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#selected-work"
-              className="inline-flex items-center gap-2 bg-teal px-5 py-3 font-bold text-paper"
-            >
-              View selected work <ArrowRight size={18} aria-hidden="true" />
-            </a>
             <Link
               to="/aboutme"
+              className="inline-flex items-center gap-2 bg-teal px-5 py-3 font-bold text-paper"
+            >
+              Experience &amp; education <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <a
+              href="#selected-work"
               className="inline-flex items-center gap-2 border border-line px-5 py-3 font-bold text-ink hover:border-teal hover:text-teal"
             >
-              Experience &amp; education
-            </Link>
+              View selected work
+            </a>
           </div>
         </div>
         <aside className="border-l-2 border-teal pl-5">
           <p className="text-xs font-bold uppercase text-muted">Currently</p>
-          <p className="mt-2 text-lg font-bold text-ink">Software Engineer at American Express</p>
+          <p className="mt-2 text-lg font-bold text-ink">Full Stack Software Engineer at American Express</p>
           <p className="mt-2 text-sm leading-6 text-muted">
-            Cloud communications platform · APIs · data systems · security automation
+            LLM agents · microservices · Kafka · Kubernetes · NoSQL
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <span className="border border-line px-2 py-1 text-xs text-muted">4+ years</span>
-            <span className="border border-line px-2 py-1 text-xs text-muted">M.S. CS</span>
+            <span className="border border-line px-2 py-1 text-xs text-muted">7+ years</span>
+            <span className="border border-line px-2 py-1 text-xs text-muted">M.S. CS, UC Davis</span>
             <span className="border border-line px-2 py-1 text-xs text-muted">Linux contributor</span>
           </div>
         </aside>
@@ -101,21 +113,24 @@ export default function PortfolioHome() {
         <div className="grid gap-px bg-line sm:grid-cols-3">
           <div className="bg-panel p-6">
             <BriefcaseBusiness className="text-teal" size={22} aria-hidden="true" />
-            <p className="mt-8 text-3xl font-bold text-ink">4 years</p>
+            <p className="mt-8 text-3xl font-bold text-ink">7+ years</p>
             <p className="mt-2 text-sm text-muted">
-              Software engineering across American Express and General Motors
+              Full stack engineering at American Express, General Motors, and as a consultant
             </p>
           </div>
           <div className="bg-panel p-6">
-            <GraduationCap className="text-teal" size={23} aria-hidden="true" />
-            <p className="mt-8 text-3xl font-bold text-ink">M.S. CS</p>
-            <p className="mt-2 text-sm text-muted">Advanced computer science background from UC Davis</p>
+            <DollarSign className="text-teal" size={23} aria-hidden="true" />
+            <p className="mt-8 text-3xl font-bold text-ink">$250K / yr</p>
+            <p className="mt-2 text-sm text-muted">
+              Licensing cost eliminated by leading an RDBMS-to-Couchbase migration, with 2x faster performance
+            </p>
           </div>
           <div className="bg-panel p-6">
             <Code2 className="text-teal" size={22} aria-hidden="true" />
-            <p className="mt-8 text-3xl font-bold text-ink">Upstream</p>
+            <p className="mt-8 text-3xl font-bold text-ink">10 patches</p>
             <p className="mt-2 text-sm text-muted">
-              Accepted Linux kernel fix with interactive technical walkthrough
+              Submitted to the upstream Linux kernel, including an accepted fix with an interactive
+              walkthrough
             </p>
           </div>
         </div>
@@ -175,13 +190,13 @@ export default function PortfolioHome() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {[
-            ['Backend & APIs', 'Java, Spring Boot, REST, databases, authentication, cloud services'],
+            ['AI, LLMs & Agents', 'LangChain, LangGraph, MCP, FastAPI, PyTorch, llama.cpp, Transformers.js'],
             [
-              'Frontend & Visualization',
-              'React, JavaScript, Three.js, responsive interfaces, automated testing',
+              'Backend & Distributed Systems',
+              'Java, Spring Boot, Python, REST, microservices, Kafka, Couchbase, PostgreSQL',
             ],
-            ['Systems & Performance', 'Linux, operating systems, HPC, concurrency, simulation, security'],
-            ['Scientific & ML', 'Python, PyTorch, Monte Carlo methods, browser-local Transformers.js'],
+            ['Cloud & DevOps', 'Docker, Kubernetes, Helm, GitHub Actions, Jenkins, Azure Pipelines'],
+            ['Frontend & Systems', 'React, Three.js, Jest, Cypress, Linux kernel, C/C++, CUDA, MPI, OpenMP'],
           ].map(([title, skills]) => (
             <div key={title} className="border-l border-line pl-4">
               <h3 className="font-bold text-ink">{title}</h3>
@@ -202,14 +217,14 @@ export default function PortfolioHome() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a
-            href="mailto:rafad900@gmail.com"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 bg-accent px-4 py-3 font-bold text-paper"
           >
             <Mail size={17} aria-hidden="true" /> Email Rafael
-          </a>
+          </Link>
           <a
-            href="https://github.com/rafad900"
+            href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
@@ -218,7 +233,7 @@ export default function PortfolioHome() {
             <Code2 size={19} aria-hidden="true" />
           </a>
           <a
-            href="https://www.linkedin.com/in/rafaelalejandrodiazcruz/"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"

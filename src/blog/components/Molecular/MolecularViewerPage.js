@@ -9,29 +9,31 @@ function MolecularViewerPage() {
   const [error, setError] = useState(null);
   const [moleculeData, setMoleculeData] = useState(null); // State to store fetched molecule data
 
-  const moleculeUrl = "https://rafad900.github.io/rafael.a.diazcruz-personal/8HEX.cif"
+  const moleculeUrl = `${process.env.PUBLIC_URL}/8HEX.cif`;
   const moleculeName = "C5 portal vertex in HCMV B-capsid"
 
   useEffect(() => {
+    const controller = new AbortController();
     const fetchMoleculeContent = async () => {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch(moleculeUrl);
+        const response = await fetch(moleculeUrl, { signal: controller.signal });
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const data = await response.text(); // Get the response as plain text
         setMoleculeData(data); // Store the text content
       } catch (err) {
+        if (err.name === 'AbortError') return;
         console.error("Error fetching molecule content:", err);
         setError(`Failed to fetch molecule: ${err.message}`);
-      } finally {
         setLoading(false);
       }
     };
 
     fetchMoleculeContent();
+    return () => controller.abort();
   }, [moleculeUrl]); // Re-fetch if the URL changes
 
   useEffect(() => {
@@ -39,7 +41,7 @@ function MolecularViewerPage() {
     const $3Dmol = window.$3Dmol; // This accesses the global object it creates
 
     const initializeViewer = () => {
-      if (viewerRef.current) {
+      if (moleculeData && viewerRef.current) {
         try {
           // Create the 3Dmol.js viewer instance
           // The first argument is the DOM element or its ID
@@ -73,6 +75,8 @@ function MolecularViewerPage() {
     // Cleanup function: destroy the viewer when the component unmounts
     return () => {
       if (viewer) {
+        viewer.clear();
+        viewerRef.current?.replaceChildren();
         viewer = null;
       }
     };

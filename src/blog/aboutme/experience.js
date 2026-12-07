@@ -8,7 +8,7 @@ import {
   achievementIconStyles,
 } from './ExperienceStyles';
 
-const ExperienceEntry = ({ company, years, title, description, achievements }) => (
+const ExperienceEntry = ({ company, period, title, description, achievements }) => (
   <Paper
     elevation={3}
     sx={{
@@ -27,7 +27,7 @@ const ExperienceEntry = ({ company, years, title, description, achievements }) =
           </Box>
           <Box>
             <Typography component="h3" variant="h5">{company}</Typography>
-            <Typography variant="body2" color="text.secondary">{years} {years === '1' ? 'year' : 'years'}</Typography>
+            <Typography variant="body2" color="text.secondary">{period}</Typography>
           </Box>
         </Box>
         <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>{title}</Typography>

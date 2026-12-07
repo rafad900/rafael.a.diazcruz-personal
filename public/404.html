@@ -9,7 +9,7 @@
         var base = '/rafael.a.diazcruz-personal';
         var path = window.location.pathname;
         var route = path.slice(base.length).replace(/\/$/, '');
-        var routes = ['/chat', '/articles', '/molecular', '/qmc', '/debate', '/matrix', '/drive', '/web3', '/linux', '/contributions/linux', '/aboutme'];
+        var routes = ['/chat', '/articles', '/molecular', '/qmc', '/debate', '/matrix', '/drive', '/web3', '/linux', '/market', '/live', '/bedroom', '/contributions/linux', '/aboutme'];
         if (path.indexOf(base + '/') === 0 && routes.indexOf(route) !== -1) {
           var target = path + window.location.search + window.location.hash;
           window.location.replace(base + '/?__route=' + encodeURIComponent(target));

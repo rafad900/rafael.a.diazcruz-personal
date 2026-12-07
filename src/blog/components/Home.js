@@ -286,10 +286,40 @@ export default function Home() {
               number: '07',
             },
             {
+              title: 'Market Microstructure Lab',
+              description: 'Simulate an order book, place trades, and analyze option expiries.',
+              path: '/market',
+              number: '08',
+            },
+            {
+              title: 'Live World Monitor',
+              description: 'Track London transit status and global natural events.',
+              path: '/live',
+              number: '09',
+            },
+            {
+              title: 'Path-traced Bedroom',
+              description: 'Walk through a physically based, progressively rendered room.',
+              path: '/bedroom',
+              number: '10',
+            },
+            {
+              title: 'Local AI Chat',
+              description: 'Chat with a language model running entirely in your browser.',
+              path: '/chat',
+              number: '11',
+            },
+            {
+              title: 'Web3 Lab',
+              description: 'Explore live blockchain data and interact with smart contracts.',
+              path: '/web3',
+              number: '12',
+            },
+            {
               title: 'Articles',
               description: 'Writing on computing, AI, and scientific software.',
               path: '/articles',
-              number: '08',
+              number: '13',
             },
           ].map((item) => (
             <Box
